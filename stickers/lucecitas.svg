@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <filter id="borde" x="-25%" y="-25%" width="150%" height="150%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/>
+      <feFlood flood-color="#ffffff"/>
+      <feComposite in2="d" operator="in" result="o"/>
+      <feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g transform="translate(10 10) scale(0.833)"><g filter="url(#borde)" stroke="#5B4636" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M12 34 Q60 72 108 34" fill="none" stroke="#3A302A"/>
+    <g stroke="none" fill="#D9A55B" opacity="0.35">
+      <circle cx="26" cy="54" r="11"/><circle cx="44" cy="64" r="11"/><circle cx="62" cy="67" r="11"/><circle cx="80" cy="63" r="11"/><circle cx="97" cy="52" r="11"/>
+    </g>
+    <g fill="#3A302A">
+      <rect x="23" y="42" width="6" height="5" rx="1"/><rect x="41" y="52" width="6" height="5" rx="1"/><rect x="59" y="55" width="6" height="5" rx="1"/><rect x="77" y="51" width="6" height="5" rx="1"/><rect x="94" y="40" width="6" height="5" rx="1"/>
+    </g>
+    <g fill="#D9A55B">
+      <ellipse cx="26" cy="53" rx="5" ry="7"/><ellipse cx="44" cy="63" rx="5" ry="7"/><ellipse cx="62" cy="66" rx="5" ry="7"/><ellipse cx="80" cy="62" rx="5" ry="7"/><ellipse cx="97" cy="51" rx="5" ry="7"/>
+    </g>
+  </g></g>
+</svg>

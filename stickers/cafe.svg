@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <filter id="borde" x="-25%" y="-25%" width="150%" height="150%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/>
+      <feFlood flood-color="#ffffff"/>
+      <feComposite in2="d" operator="in" result="o"/>
+      <feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g transform="translate(10 10) scale(0.833)"><g filter="url(#borde)" stroke="#5B4636" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M30 48 h50 v30 a16 16 0 0 1 -16 16 h-18 a16 16 0 0 1 -16 -16 z" fill="#F5EFE6"/>
+    <path d="M80 56 h6 a10 10 0 0 1 0 20 h-7" fill="none"/>
+    <ellipse cx="55" cy="48" rx="25" ry="5" fill="#5B4636"/>
+    <path d="M52 44 q4 -2 8 0 q-4 3 -8 0z" fill="#F5EFE6" stroke="none"/>
+    <path d="M45 36 q-5 -7 0 -14 M57 34 q-5 -8 0 -16 M69 36 q-5 -7 0 -14" fill="none" stroke="#B9B1A6"/>
+    <ellipse cx="55" cy="97" rx="32" ry="5" fill="#E4D9C8"/>
+  </g></g>
+</svg>
