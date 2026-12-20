@@ -1,0 +1,52 @@
+<main class="min-h-dvh bg-crema text-tinta flex flex-col items-center justify-center gap-8 px-6 py-12 text-center">
+
+  <p class="font-serif text-sm uppercase tracking-[0.3em] text-cacao">
+    Track 04 · A qué hora
+  </p>
+
+  <div class="opacity-0 animate-[aparecer_1s_ease_forwards]">
+    <h1 class="font-serif text-3xl">¿En qué momento del día?</h1>
+    <p class="font-mano text-xl text-cacao mt-2">el que te haga sentir más cómoda</p>
+  </div>
+
+  <div class="flex flex-col gap-3 w-full max-w-sm
+              opacity-0 animate-[aparecer_1s_ease_forwards] [animation-delay:0.6s]">
+    @for (m of momentos; track m.id) {
+      <button
+        (click)="elegir(m)"
+        class="flex items-center gap-4 rounded-2xl px-5 py-4 text-left shadow-sm transition-all duration-300"
+        [class]="elegido()?.id === m.id
+          ? 'bg-tinta text-crema scale-[1.02] shadow-md'
+          : 'bg-white/70 text-tinta hover:bg-arena/60'"
+      >
+        <span class="text-3xl">{{ m.icono }}</span>
+        <span class="flex-1">
+          <span class="block font-serif text-xl">{{ m.nombre }}</span>
+          <span class="block text-xs opacity-70">{{ m.rango }}</span>
+        </span>
+        <span class="font-mano text-lg opacity-80">{{ m.nota }}</span>
+      </button>
+    }
+  </div>
+
+  @if (elegido()) {
+    <div class="w-full max-w-sm opacity-0 animate-[aparecer_0.6s_ease_forwards]">
+      <label class="font-mano text-xl text-cacao">¿tienes una hora en mente? (opcional)</label>
+      <input
+        type="time"
+        [(ngModel)]="horaExacta"
+        class="mt-2 w-full rounded-full bg-white/70 px-5 py-3 text-center font-serif
+               outline-none focus:ring-2 focus:ring-cacao/40"
+      />
+    </div>
+  }
+
+  <button
+    (click)="seguir()"
+    [disabled]="!elegido()"
+    class="rounded-full bg-tinta px-8 py-3 font-serif text-crema transition-all
+           hover:bg-cacao disabled:opacity-30 disabled:cursor-not-allowed"
+  >
+    {{ volver() === 'final' ? 'Guardar y volver ✓' : 'Siguiente track →' }}
+  </button>
+</main>

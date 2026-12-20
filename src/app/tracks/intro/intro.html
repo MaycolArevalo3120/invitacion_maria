@@ -1,0 +1,48 @@
+<main class="min-h-dvh bg-crema text-tinta flex flex-col items-center justify-center gap-10 px-6 py-12">
+
+  <p class="font-serif text-sm uppercase tracking-[0.3em] text-cacao">
+    Track 01 · Intro
+  </p>
+
+  <!-- El CD -->
+  <button
+    (click)="play()"
+    class="relative size-64 rounded-full shadow-xl
+           bg-[conic-gradient(at_center,#e4d9c8,#f5efe6,#cfc4b3,#f5efe6,#e4d9c8)]
+           transition-transform duration-500 hover:scale-105"
+    [class.animate-[spin_6s_linear_infinite]]="sonando()"
+    aria-label="Reproducir"
+  >
+    <!-- círculo central -->
+    <span class="absolute inset-0 m-auto size-20 rounded-full bg-crema border-4 border-arena
+                 flex items-center justify-center">
+      <span class="size-4 rounded-full bg-tinta/80"></span>
+    </span>
+    <!-- nombre en el disco -->
+    <span class="absolute bottom-10 inset-x-0 text-center font-mano text-2xl text-cacao">
+      {{ nombre }}
+    </span>
+  </button>
+
+  @if (!sonando()) {
+    <p class="font-mano text-xl text-cacao/80 animate-pulse">toca el disco ▶</p>
+  } @else {
+    <!-- La nota -->
+    <article class="max-w-sm rotate-[-1deg] bg-white/70 p-6 shadow-md rounded-sm
+                    font-mano text-2xl leading-relaxed text-tinta">
+      @for (linea of nota; track $index) {
+        <p class="opacity-0 animate-[aparecer_1s_ease_forwards]"
+           [style.animation-delay.s]="$index * 1.2">
+          {{ linea }}
+        </p>
+      }
+    </article>
+
+    <a routerLink="/pregunta"
+       class="opacity-0 animate-[aparecer_1s_ease_forwards] [animation-delay:7.5s]
+              rounded-full bg-tinta px-6 py-3 font-serif text-crema
+              hover:bg-cacao transition-colors">
+      Siguiente track →
+    </a>
+  }
+</main>

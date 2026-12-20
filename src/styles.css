@@ -1,3 +1,17 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+
+@theme {
+  --color-crema:  #F5EFE6;
+  --color-arena:  #E4D9C8;
+  --color-cacao:  #5B4636;
+  --color-tinta:  #1F1B18;
+  --color-cereza: #B8323F;
+  --font-serif: "Fraunces", serif;
+  --font-mano:  "Caveat", cursive;
+}
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,55 @@
+<main class="min-h-dvh bg-crema text-tinta flex flex-col items-center justify-center gap-10 px-6 py-12 text-center">
+
+  <p class="font-serif text-sm uppercase tracking-[0.3em] text-cacao">
+    Bonus track
+  </p>
+
+  <!-- Contraportada -->
+  <section class="relative w-full max-w-sm bg-white/70 px-6 py-8 rounded-sm shadow-md rotate-[-0.5deg]
+                  opacity-0 animate-[aparecer_1s_ease_forwards]">
+
+    <img src="stickers/musica.svg" alt=""
+         class="absolute -top-8 -right-6 size-16 rotate-12 drop-shadow-md" />
+
+    <h1 class="font-serif text-2xl mb-6">Tu tracklist</h1>
+
+    <ol class="flex flex-col gap-5 text-left">
+      @for (t of tracklist(); track t.num) {
+        <li>
+          <div class="flex items-baseline gap-2">
+            <span class="font-serif text-xs text-cacao/70">{{ t.num }}</span>
+            <span class="font-serif">{{ t.titulo }}</span>
+            <span class="flex-1 border-b border-dotted border-cacao/40 translate-y-[-4px]"></span>
+            <a [routerLink]="t.ruta" [queryParams]="{ volver: 'final' }"
+   class="font-mano text-base text-cacao/70 hover:text-cereza">cambiar</a>
+          </div>
+          <p class="font-mano text-xl text-cereza mt-1 pl-7">{{ t.valor }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <!-- Tu nota -->
+  <article class="max-w-sm font-mano text-2xl leading-relaxed text-tinta">
+    @for (linea of nota; track $index) {
+      <p class="opacity-0 animate-[aparecer_1s_ease_forwards]"
+         [style.animation-delay.s]="1 + $index * 1.2">
+        {{ linea }}
+      </p>
+    }
+  </article>
+
+  <!-- Enviar -->
+  <a [href]="link()" target="_blank"
+     class="flex items-center gap-3 rounded-full bg-tinta px-8 py-4 font-serif text-lg text-crema
+            shadow-lg transition-all hover:bg-cacao hover:scale-105
+            opacity-0 animate-[aparecer_1s_ease_forwards]"
+     [style.animation-delay.s]="1.5 + nota.length * 1.2">
+    Enviarle mis respuestas 🤍
+  </a>
+
+  <p class="font-mano text-lg text-cacao/70 opacity-0 animate-[aparecer_1s_ease_forwards]"
+     [style.animation-delay.s]="2 + nota.length * 1.2">
+    se abrirá WhatsApp, tú decides cuándo enviarlo
+  </p>
+</main>

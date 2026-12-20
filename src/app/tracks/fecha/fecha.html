@@ -1,0 +1,50 @@
+<main class="min-h-dvh bg-crema text-tinta flex flex-col items-center justify-center gap-8 px-6 py-12 text-center">
+
+  <p class="font-serif text-sm uppercase tracking-[0.3em] text-cacao">
+    Track 03 · Cuándo
+  </p>
+
+  <div class="opacity-0 animate-[aparecer_1s_ease_forwards]">
+    <h1 class="font-serif text-3xl">¿Qué día te queda bien?</h1>
+    <p class="font-mano text-xl text-cacao mt-2">puedes elegir varios</p>
+  </div>
+
+  <div class="grid grid-cols-4 gap-3 w-full max-w-sm
+              opacity-0 animate-[aparecer_1s_ease_forwards] [animation-delay:0.6s]">
+    @for (d of dias; track d.id) {
+      <button
+        (click)="alternar(d)"
+        class="flex flex-col items-center rounded-xl py-3 transition-all duration-300 shadow-sm"
+        [class]="estaElegido(d)
+          ? 'bg-tinta text-crema scale-105 shadow-md'
+          : 'bg-white/70 text-tinta hover:bg-arena/60'"
+      >
+        <span class="text-xs uppercase tracking-wide opacity-70">{{ d.dia }}</span>
+        <span class="font-serif text-2xl leading-none my-1">{{ d.numero }}</span>
+        <span class="text-xs opacity-70">{{ d.mes }}</span>
+        @if (d.finde && !estaElegido(d)) {
+          <span class="mt-1 size-1.5 rounded-full bg-cereza"></span>
+        }
+      </button>
+    }
+  </div>
+
+  <div class="w-full max-w-sm opacity-0 animate-[aparecer_1s_ease_forwards] [animation-delay:1s]">
+    <label class="font-mano text-xl text-cacao">¿ninguno? escribe otra fecha</label>
+    <input
+      [(ngModel)]="otraFecha"
+      placeholder="ej. sábado 10 de enero"
+      class="mt-2 w-full rounded-full bg-white/70 px-5 py-3 text-center font-serif
+             outline-none focus:ring-2 focus:ring-cacao/40"
+    />
+  </div>
+
+  <button
+    (click)="seguir()"
+    [disabled]="!puedeSeguir()"
+    class="rounded-full bg-tinta px-8 py-3 font-serif text-crema transition-all
+           hover:bg-cacao disabled:opacity-30 disabled:cursor-not-allowed"
+  >
+    {{ volver() === 'final' ? 'Guardar y volver ✓' : 'Siguiente track →' }}
+  </button>
+</main>

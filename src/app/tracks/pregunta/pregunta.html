@@ -1,0 +1,52 @@
+<main class="min-h-dvh bg-crema text-tinta flex flex-col items-center justify-center gap-10 px-6 py-12 text-center">
+
+  <p class="font-serif text-sm uppercase tracking-[0.3em] text-cacao">
+    Track 02 · La pregunta
+  </p>
+
+  @if (!dijoQueNo()) {
+    <div class="opacity-0 animate-[aparecer_1s_ease_forwards]">
+  <h1 class="font-serif text-4xl leading-tight max-w-xs mx-auto">
+    ¿Te gustaría salir conmigo?
+  </h1>
+
+  <p class="mt-3 flex items-center justify-center gap-2 font-mano text-2xl text-cacao">
+    <img src="stickers/cafe.svg" alt="" class="size-9 -rotate-6 drop-shadow-sm" />
+    algo como ir por un café jejeje
+  </p>
+</div>
+
+    <div class="flex flex-col gap-4 w-full max-w-xs
+                opacity-0 animate-[aparecer_1s_ease_forwards] [animation-delay:1s]">
+      <button (click)="si()"
+              class="rounded-full bg-tinta py-4 font-serif text-lg text-crema
+                     hover:bg-cacao transition-colors">
+        Sí
+      </button>
+
+      <button (click)="no()"
+              class="rounded-full border border-cacao/40 py-4 font-serif text-cacao
+                     hover:bg-arena/50 transition-colors">
+        Prefiero que no
+      </button>
+    </div>
+
+  } @else {
+    <article class="max-w-sm rotate-[1deg] bg-white/70 p-6 shadow-md rounded-sm
+                    font-mano text-2xl leading-relaxed text-left">
+      <p class="opacity-0 animate-[aparecer_1s_ease_forwards]">
+        Gracias por ser sincera, eso también dice mucho de ti.
+      </p>
+      <p class="mt-3 opacity-0 animate-[aparecer_1s_ease_forwards] [animation-delay:1.2s]">
+        Tranquila, que todo sigue bien… y el policía puede estar en paz jajaja. 🤍
+      </p>
+    </article>
+
+    <a [href]="inv.linkWhatsApp('Hola, vi tu invitación 🙂')"
+       target="_blank"
+       class="font-serif text-sm text-cacao underline underline-offset-4
+              opacity-0 animate-[aparecer_1s_ease_forwards] [animation-delay:2.5s]">
+      Avisarle (opcional)
+    </a>
+  }
+</main>

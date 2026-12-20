@@ -1,0 +1,17 @@
+@if (restante().dias > 0 || restante().segundos > 0) {
+  <div class="flex justify-center gap-4 text-center">
+    @for (item of [
+      { valor: restante().dias, etiqueta: 'Días' },
+      { valor: restante().horas, etiqueta: 'Horas' },
+      { valor: restante().minutos, etiqueta: 'Min' },
+      { valor: restante().segundos, etiqueta: 'Seg' }
+    ]; track item.etiqueta) {
+      <div class="rounded-xl bg-white/80 px-4 py-3 shadow-md">
+        <span class="block text-3xl font-bold text-rose-600">{{ item.valor }}</span>
+        <span class="text-xs uppercase tracking-wide text-gray-500">{{ item.etiqueta }}</span>
+      </div>
+    }
+  </div>
+} @else {
+  <p class="text-center text-2xl font-semibold text-rose-600">¡Hoy es el gran día!</p>
+}
