@@ -56,11 +56,10 @@ export class Fecha {
   }
 
   seguir() {
-    const otra = this.otraFecha().trim();
-    if (otra && !this.inv.fechas().includes(otra)) {
-      this.inv.fechas.update(lista => [...lista, otra]);
-    }
-    this.router.navigate(['/hora']);
-    this.router.navigate([this.volver() === 'final' ? '/final' : '/antojos']);
+  const otra = this.otraFecha().trim();
+  if (otra && !this.inv.fechas().includes(otra)) {
+    this.inv.fechas.update(lista => [...lista, otra]);
   }
+  this.router.navigate([this.volver() === 'final' ? '/final' : '/hora']);
+}
 }
